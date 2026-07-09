@@ -2,17 +2,17 @@
 
 declare(strict_types=1);
 
-namespace Tests\Integration\LauLaman\ReceiptPrinter\StarMicronics;
+namespace Tests\Integration\LauLamanApps\ReceiptPrinter\StarMicronics;
 
-use LauLaman\ReceiptPrinter\Application\Printer;
-use LauLaman\ReceiptPrinter\Domain\Enum\PaperWidth;
-use LauLaman\ReceiptPrinter\Domain\ReceiptBuilder;
-use LauLaman\ReceiptPrinter\StarMicronics\Driver\PrinterDriverFactory;
-use LauLaman\ReceiptPrinter\StarMicronics\PrinterModel;
-use LauLaman\ReceiptPrinter\StarMicronics\PrinterSettingsFactory;
+use LauLamanApps\ReceiptPrinter\Application\Printer;
+use LauLamanApps\ReceiptPrinter\Domain\Enum\PaperWidth;
+use LauLamanApps\ReceiptPrinter\Domain\ReceiptBuilder;
+use LauLamanApps\ReceiptPrinter\StarMicronics\Driver\PrinterDriverFactory;
+use LauLamanApps\ReceiptPrinter\StarMicronics\PrinterModel;
+use LauLamanApps\ReceiptPrinter\StarMicronics\PrinterSettingsFactory;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
-use Tests\Integration\LauLaman\ReceiptPrinter\StarMicronics\Doubles\InMemoryTransport;
+use Tests\Integration\LauLamanApps\ReceiptPrinter\StarMicronics\Doubles\InMemoryTransport;
 
 final class ImagePrintingIntegrationTest extends TestCase
 {

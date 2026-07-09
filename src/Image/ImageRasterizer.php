@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace LauLaman\ReceiptPrinter\StarMicronics\Image;
+namespace LauLamanApps\ReceiptPrinter\StarMicronics\Image;
 
-use LauLaman\ReceiptPrinter\Domain\Command\Draw\ImageFile;
+use LauLamanApps\ReceiptPrinter\Domain\Command\Draw\ImageFile;
 
 /**
  * Converts an image file into StarPRNT raster graphics data.

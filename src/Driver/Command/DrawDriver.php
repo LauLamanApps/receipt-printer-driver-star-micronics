@@ -2,28 +2,28 @@
 
 declare(strict_types=1);
 
-namespace LauLaman\ReceiptPrinter\StarMicronics\Driver\Command;
+namespace LauLamanApps\ReceiptPrinter\StarMicronics\Driver\Command;
 
-use LauLaman\ReceiptPrinter\Domain\Command\Command;
-use LauLaman\ReceiptPrinter\Domain\Command\ContainerCommand;
-use LauLaman\ReceiptPrinter\Domain\Command\Draw\Barcode;
-use LauLaman\ReceiptPrinter\Domain\Command\Draw\Column;
-use LauLaman\ReceiptPrinter\Domain\Command\Draw\DrawCommand;
-use LauLaman\ReceiptPrinter\Domain\Command\Draw\GS1DataBarExpanded;
-use LauLaman\ReceiptPrinter\Domain\Command\Draw\ImageFile;
-use LauLaman\ReceiptPrinter\Domain\Command\Draw\Logo;
-use LauLaman\ReceiptPrinter\Domain\Command\Draw\Pdf417;
-use LauLaman\ReceiptPrinter\Domain\Command\Draw\QRCode;
-use LauLaman\ReceiptPrinter\Domain\Command\Draw\Separator;
-use LauLaman\ReceiptPrinter\Domain\Command\Draw\Space;
-use LauLaman\ReceiptPrinter\Domain\Command\Draw\Text;
-use LauLaman\ReceiptPrinter\Domain\Enum\BarcodeType;
-use LauLaman\ReceiptPrinter\Domain\Enum\QRCodeErrorCorrection;
-use LauLaman\ReceiptPrinter\Domain\PrinterSettingsInterface;
-use LauLaman\ReceiptPrinter\StarMicronics\Image\ImageRasterizer;
-use LauLaman\ReceiptPrinter\StarMicronics\PrintSetting\PrintableAreaSetting;
-use LauLaman\ReceiptPrinter\StarMicronics\PrintSetting\PrintableAreaSettingInterface;
-use LauLaman\ReceiptPrinter\StarMicronics\Driver\CommandDriver;
+use LauLamanApps\ReceiptPrinter\Domain\Command\Command;
+use LauLamanApps\ReceiptPrinter\Domain\Command\ContainerCommand;
+use LauLamanApps\ReceiptPrinter\Domain\Command\Draw\Barcode;
+use LauLamanApps\ReceiptPrinter\Domain\Command\Draw\Column;
+use LauLamanApps\ReceiptPrinter\Domain\Command\Draw\DrawCommand;
+use LauLamanApps\ReceiptPrinter\Domain\Command\Draw\GS1DataBarExpanded;
+use LauLamanApps\ReceiptPrinter\Domain\Command\Draw\ImageFile;
+use LauLamanApps\ReceiptPrinter\Domain\Command\Draw\Logo;
+use LauLamanApps\ReceiptPrinter\Domain\Command\Draw\Pdf417;
+use LauLamanApps\ReceiptPrinter\Domain\Command\Draw\QRCode;
+use LauLamanApps\ReceiptPrinter\Domain\Command\Draw\Separator;
+use LauLamanApps\ReceiptPrinter\Domain\Command\Draw\Space;
+use LauLamanApps\ReceiptPrinter\Domain\Command\Draw\Text;
+use LauLamanApps\ReceiptPrinter\Domain\Enum\BarcodeType;
+use LauLamanApps\ReceiptPrinter\Domain\Enum\QRCodeErrorCorrection;
+use LauLamanApps\ReceiptPrinter\Domain\PrinterSettingsInterface;
+use LauLamanApps\ReceiptPrinter\StarMicronics\Image\ImageRasterizer;
+use LauLamanApps\ReceiptPrinter\StarMicronics\PrintSetting\PrintableAreaSetting;
+use LauLamanApps\ReceiptPrinter\StarMicronics\PrintSetting\PrintableAreaSettingInterface;
+use LauLamanApps\ReceiptPrinter\StarMicronics\Driver\CommandDriver;
 
 final readonly class DrawDriver implements CommandDriver
 {

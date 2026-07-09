@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace LauLaman\ReceiptPrinter\StarMicronics;
+namespace LauLamanApps\ReceiptPrinter\StarMicronics;
 
 
-use LauLaman\ReceiptPrinter\Domain\Enum\PrinterModelInterface;
+use LauLamanApps\ReceiptPrinter\Domain\Enum\PrinterModelInterface;
 
 enum PrinterModel: string implements PrinterModelInterface
 {

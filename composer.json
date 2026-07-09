@@ -1,5 +1,5 @@
 {
-  "name": "laulaman/receipt-printer-driver-star-micronics",
+  "name": "laulamanapps/receipt-printer-driver-star-micronics",
   "description": "A library containing printer drivers for Star Micronics printers",
   "type": "library",
   "license": "MIT",
@@ -43,7 +43,7 @@
   "require": {
     "php": "^8.2",
     "ext-mbstring": "*",
-    "laulaman/receipt-printer": "dev-main"
+    "laulamanapps/receipt-printer": "dev-main"
   },
   "suggest": {
     "ext-gd": "Required to print image files (ImageFile command)"
@@ -54,13 +54,13 @@
   },
   "autoload": {
     "psr-4": {
-      "LauLaman\\ReceiptPrinter\\StarMicronics\\": "src/"
+      "LauLamanApps\\ReceiptPrinter\\StarMicronics\\": "src/"
     }
   },
   "autoload-dev": {
     "psr-4": {
-      "Tests\\Unit\\LauLaman\\ReceiptPrinter\\StarMicronics\\": "tests/unit/",
-      "Tests\\Integration\\LauLaman\\ReceiptPrinter\\StarMicronics\\": "tests/integration/"
+      "Tests\\Unit\\LauLamanApps\\ReceiptPrinter\\StarMicronics\\": "tests/unit/",
+      "Tests\\Integration\\LauLamanApps\\ReceiptPrinter\\StarMicronics\\": "tests/integration/"
     }
   },
   "scripts": {

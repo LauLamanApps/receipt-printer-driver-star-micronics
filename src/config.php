@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-use LauLaman\ReceiptPrinter\Domain\Enum\FontType;
-use LauLaman\ReceiptPrinter\Domain\Enum\PaperWidth;
-use LauLaman\ReceiptPrinter\Domain\PrinterSetting\Dpi;
-use LauLaman\ReceiptPrinter\Domain\PrinterSetting\Margin;
-use LauLaman\ReceiptPrinter\Domain\PrinterSetting\SupportedFont;
-use LauLaman\ReceiptPrinter\Domain\PrinterSetting\SupportedFont\CharacterSize;
-use LauLaman\ReceiptPrinter\StarMicronics\PrinterModel;
+use LauLamanApps\ReceiptPrinter\Domain\Enum\FontType;
+use LauLamanApps\ReceiptPrinter\Domain\Enum\PaperWidth;
+use LauLamanApps\ReceiptPrinter\Domain\PrinterSetting\Dpi;
+use LauLamanApps\ReceiptPrinter\Domain\PrinterSetting\Margin;
+use LauLamanApps\ReceiptPrinter\Domain\PrinterSetting\SupportedFont;
+use LauLamanApps\ReceiptPrinter\Domain\PrinterSetting\SupportedFont\CharacterSize;
+use LauLamanApps\ReceiptPrinter\StarMicronics\PrinterModel;
 
 return [
     'manufacturer' => 'Star Micronics',

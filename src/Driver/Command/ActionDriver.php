@@ -2,18 +2,18 @@
 
 declare(strict_types=1);
 
-namespace LauLaman\ReceiptPrinter\StarMicronics\Driver\Command;
+namespace LauLamanApps\ReceiptPrinter\StarMicronics\Driver\Command;
 
-use LauLaman\ReceiptPrinter\Domain\Command\Action\ActionCommand;
-use LauLaman\ReceiptPrinter\Domain\Command\Action\Cut;
-use LauLaman\ReceiptPrinter\Domain\Command\Action\Feed;
-use LauLaman\ReceiptPrinter\Domain\Command\Action\OpenDrawer;
-use LauLaman\ReceiptPrinter\Domain\Command\Action\PrintDensity;
-use LauLaman\ReceiptPrinter\Domain\Command\Action\PrintSpeed;
-use LauLaman\ReceiptPrinter\Domain\Command\Command;
-use LauLaman\ReceiptPrinter\Domain\Enum\PrinterSpeed;
-use LauLaman\ReceiptPrinter\Domain\PrinterSettingsInterface;
-use LauLaman\ReceiptPrinter\StarMicronics\Driver\CommandDriver;
+use LauLamanApps\ReceiptPrinter\Domain\Command\Action\ActionCommand;
+use LauLamanApps\ReceiptPrinter\Domain\Command\Action\Cut;
+use LauLamanApps\ReceiptPrinter\Domain\Command\Action\Feed;
+use LauLamanApps\ReceiptPrinter\Domain\Command\Action\OpenDrawer;
+use LauLamanApps\ReceiptPrinter\Domain\Command\Action\PrintDensity;
+use LauLamanApps\ReceiptPrinter\Domain\Command\Action\PrintSpeed;
+use LauLamanApps\ReceiptPrinter\Domain\Command\Command;
+use LauLamanApps\ReceiptPrinter\Domain\Enum\PrinterSpeed;
+use LauLamanApps\ReceiptPrinter\Domain\PrinterSettingsInterface;
+use LauLamanApps\ReceiptPrinter\StarMicronics\Driver\CommandDriver;
 
 final readonly class ActionDriver implements CommandDriver
 {

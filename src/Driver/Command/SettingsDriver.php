@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace LauLaman\ReceiptPrinter\StarMicronics\Driver\Command;
+namespace LauLamanApps\ReceiptPrinter\StarMicronics\Driver\Command;
 
-use LauLaman\ReceiptPrinter\Domain\Command\Command;
-use LauLaman\ReceiptPrinter\Domain\Enum\CodePage;
-use LauLaman\ReceiptPrinter\Domain\PrinterSetting\PrintSetting\PrintSetting;
-use LauLaman\ReceiptPrinter\Domain\PrinterSettingsInterface;
-use LauLaman\ReceiptPrinter\StarMicronics\PrintSetting\CodePageSetting;
-use LauLaman\ReceiptPrinter\StarMicronics\Driver\CommandDriver;
+use LauLamanApps\ReceiptPrinter\Domain\Command\Command;
+use LauLamanApps\ReceiptPrinter\Domain\Enum\CodePage;
+use LauLamanApps\ReceiptPrinter\Domain\PrinterSetting\PrintSetting\PrintSetting;
+use LauLamanApps\ReceiptPrinter\Domain\PrinterSettingsInterface;
+use LauLamanApps\ReceiptPrinter\StarMicronics\PrintSetting\CodePageSetting;
+use LauLamanApps\ReceiptPrinter\StarMicronics\Driver\CommandDriver;
 
 final readonly class SettingsDriver implements CommandDriver
 {

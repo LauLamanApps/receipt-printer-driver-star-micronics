@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace LauLaman\ReceiptPrinter\StarMicronics\PrintSetting;
+namespace LauLamanApps\ReceiptPrinter\StarMicronics\PrintSetting;
 
-use LauLaman\ReceiptPrinter\Domain\PrinterSetting\PrintSetting\PrintSetting;
-use LauLaman\ReceiptPrinter\Domain\PrinterSettingsInterface;
+use LauLamanApps\ReceiptPrinter\Domain\PrinterSetting\PrintSetting\PrintSetting;
+use LauLamanApps\ReceiptPrinter\Domain\PrinterSettingsInterface;
 
 interface PrintableAreaSettingInterface extends PrintSetting
 {

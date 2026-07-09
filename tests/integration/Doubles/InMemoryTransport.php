@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Tests\Integration\LauLaman\ReceiptPrinter\StarMicronics\Doubles;
+namespace Tests\Integration\LauLamanApps\ReceiptPrinter\StarMicronics\Doubles;
 
-use LauLaman\ReceiptPrinter\Domain\Contract\PrinterTransportInterface;
+use LauLamanApps\ReceiptPrinter\Domain\Contract\PrinterTransportInterface;
 
 final class InMemoryTransport implements PrinterTransportInterface
 {

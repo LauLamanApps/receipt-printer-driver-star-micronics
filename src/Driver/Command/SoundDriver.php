@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace LauLaman\ReceiptPrinter\StarMicronics\Driver\Command;
+namespace LauLamanApps\ReceiptPrinter\StarMicronics\Driver\Command;
 
-use LauLaman\ReceiptPrinter\Domain\Command\Command;
-use LauLaman\ReceiptPrinter\Domain\Command\Sound\Buzzer;
-use LauLaman\ReceiptPrinter\Domain\Command\Sound\MelodySpeaker;
-use LauLaman\ReceiptPrinter\Domain\Command\Sound\SoundCommand;
-use LauLaman\ReceiptPrinter\Domain\Enum\BuzzerPattern;
-use LauLaman\ReceiptPrinter\Domain\PrinterSettingsInterface;
-use LauLaman\ReceiptPrinter\StarMicronics\Driver\CommandDriver;
+use LauLamanApps\ReceiptPrinter\Domain\Command\Command;
+use LauLamanApps\ReceiptPrinter\Domain\Command\Sound\Buzzer;
+use LauLamanApps\ReceiptPrinter\Domain\Command\Sound\MelodySpeaker;
+use LauLamanApps\ReceiptPrinter\Domain\Command\Sound\SoundCommand;
+use LauLamanApps\ReceiptPrinter\Domain\Enum\BuzzerPattern;
+use LauLamanApps\ReceiptPrinter\Domain\PrinterSettingsInterface;
+use LauLamanApps\ReceiptPrinter\StarMicronics\Driver\CommandDriver;
 
 final readonly class SoundDriver implements CommandDriver
 {

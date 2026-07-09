@@ -2,19 +2,19 @@
 
 declare(strict_types=1);
 
-namespace Tests\Unit\LauLaman\ReceiptPrinter\StarMicronics\Driver;
+namespace Tests\Unit\LauLamanApps\ReceiptPrinter\StarMicronics\Driver;
 
-use LauLaman\ReceiptPrinter\Domain\Command\Command;
-use LauLaman\ReceiptPrinter\Domain\Command\ContainerCommand;
-use LauLaman\ReceiptPrinter\Domain\Contract\TextNormalizerInterface;
-use LauLaman\ReceiptPrinter\Domain\Enum\PaperWidth;
-use LauLaman\ReceiptPrinter\Domain\PrinterSetting\PrintSetting\PrintSetting;
-use LauLaman\ReceiptPrinter\Domain\PrinterSetting\PrintSettings;
-use LauLaman\ReceiptPrinter\Domain\PrinterSettings;
-use LauLaman\ReceiptPrinter\StarMicronics\Driver\CommandDriver;
-use LauLaman\ReceiptPrinter\StarMicronics\Driver\PrinterDriver;
-use LauLaman\ReceiptPrinter\StarMicronics\PrinterModel;
-use LauLaman\ReceiptPrinter\StarMicronics\PrinterSettingsFactory;
+use LauLamanApps\ReceiptPrinter\Domain\Command\Command;
+use LauLamanApps\ReceiptPrinter\Domain\Command\ContainerCommand;
+use LauLamanApps\ReceiptPrinter\Domain\Contract\TextNormalizerInterface;
+use LauLamanApps\ReceiptPrinter\Domain\Enum\PaperWidth;
+use LauLamanApps\ReceiptPrinter\Domain\PrinterSetting\PrintSetting\PrintSetting;
+use LauLamanApps\ReceiptPrinter\Domain\PrinterSetting\PrintSettings;
+use LauLamanApps\ReceiptPrinter\Domain\PrinterSettings;
+use LauLamanApps\ReceiptPrinter\StarMicronics\Driver\CommandDriver;
+use LauLamanApps\ReceiptPrinter\StarMicronics\Driver\PrinterDriver;
+use LauLamanApps\ReceiptPrinter\StarMicronics\PrinterModel;
+use LauLamanApps\ReceiptPrinter\StarMicronics\PrinterSettingsFactory;
 use LogicException;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;

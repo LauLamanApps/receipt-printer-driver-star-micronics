@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace LauLaman\ReceiptPrinter\StarMicronics\Normalizer;
+namespace LauLamanApps\ReceiptPrinter\StarMicronics\Normalizer;
 
-use LauLaman\ReceiptPrinter\Domain\Contract\TextNormalizerInterface;
-use LauLaman\ReceiptPrinter\Domain\Enum\CodePage;
-use LauLaman\ReceiptPrinter\Domain\PrinterSettingsInterface;
-use LauLaman\ReceiptPrinter\StarMicronics\PrintSetting\CodePageSetting;
+use LauLamanApps\ReceiptPrinter\Domain\Contract\TextNormalizerInterface;
+use LauLamanApps\ReceiptPrinter\Domain\Enum\CodePage;
+use LauLamanApps\ReceiptPrinter\Domain\PrinterSettingsInterface;
+use LauLamanApps\ReceiptPrinter\StarMicronics\PrintSetting\CodePageSetting;
 
 final readonly class TextNormalizer implements TextNormalizerInterface
 {

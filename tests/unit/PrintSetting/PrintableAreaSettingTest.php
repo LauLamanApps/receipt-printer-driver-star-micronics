@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace Tests\Unit\LauLaman\ReceiptPrinter\StarMicronics\PrintSetting;
+namespace Tests\Unit\LauLamanApps\ReceiptPrinter\StarMicronics\PrintSetting;
 
-use LauLaman\ReceiptPrinter\Domain\Enum\PaperWidth;
-use LauLaman\ReceiptPrinter\StarMicronics\PrinterModel;
-use LauLaman\ReceiptPrinter\StarMicronics\PrinterSettingsFactory;
-use LauLaman\ReceiptPrinter\StarMicronics\PrintSetting\PrintableAreaSetting;
-use LauLaman\ReceiptPrinter\Domain\Enum\FontType;
-use LauLaman\ReceiptPrinter\Domain\PrinterSetting\PrintSetting\CurrentFont;
-use LauLaman\ReceiptPrinter\Domain\PrinterSetting\PrintSettings;
+use LauLamanApps\ReceiptPrinter\Domain\Enum\PaperWidth;
+use LauLamanApps\ReceiptPrinter\StarMicronics\PrinterModel;
+use LauLamanApps\ReceiptPrinter\StarMicronics\PrinterSettingsFactory;
+use LauLamanApps\ReceiptPrinter\StarMicronics\PrintSetting\PrintableAreaSetting;
+use LauLamanApps\ReceiptPrinter\Domain\Enum\FontType;
+use LauLamanApps\ReceiptPrinter\Domain\PrinterSetting\PrintSetting\CurrentFont;
+use LauLamanApps\ReceiptPrinter\Domain\PrinterSetting\PrintSettings;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
 

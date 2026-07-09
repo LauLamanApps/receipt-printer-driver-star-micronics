@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Tests\Unit\LauLaman\ReceiptPrinter\StarMicronics\Image;
+namespace Tests\Unit\LauLamanApps\ReceiptPrinter\StarMicronics\Image;
 
-use LauLaman\ReceiptPrinter\Domain\Command\Draw\ImageFile;
-use LauLaman\ReceiptPrinter\StarMicronics\Image\ImageRasterizer;
+use LauLamanApps\ReceiptPrinter\Domain\Command\Draw\ImageFile;
+use LauLamanApps\ReceiptPrinter\StarMicronics\Image\ImageRasterizer;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
 

@@ -1,14 +1,14 @@
 <?php
 
-namespace LauLaman\ReceiptPrinter\StarMicronics\Driver;
+namespace LauLamanApps\ReceiptPrinter\StarMicronics\Driver;
 
-use LauLaman\ReceiptPrinter\StarMicronics\Normalizer\TextNormalizer;
-use LauLaman\ReceiptPrinter\StarMicronics\Driver\Command\ActionDriver;
-use LauLaman\ReceiptPrinter\StarMicronics\Driver\Command\DrawDriver;
-use LauLaman\ReceiptPrinter\StarMicronics\Driver\Command\LayoutDriver;
-use LauLaman\ReceiptPrinter\StarMicronics\Driver\Command\SettingsDriver;
-use LauLaman\ReceiptPrinter\StarMicronics\Driver\Command\SoundDriver;
-use LauLaman\ReceiptPrinter\StarMicronics\Driver\Command\StyleDriver;
+use LauLamanApps\ReceiptPrinter\StarMicronics\Normalizer\TextNormalizer;
+use LauLamanApps\ReceiptPrinter\StarMicronics\Driver\Command\ActionDriver;
+use LauLamanApps\ReceiptPrinter\StarMicronics\Driver\Command\DrawDriver;
+use LauLamanApps\ReceiptPrinter\StarMicronics\Driver\Command\LayoutDriver;
+use LauLamanApps\ReceiptPrinter\StarMicronics\Driver\Command\SettingsDriver;
+use LauLamanApps\ReceiptPrinter\StarMicronics\Driver\Command\SoundDriver;
+use LauLamanApps\ReceiptPrinter\StarMicronics\Driver\Command\StyleDriver;
 
 class PrinterDriverFactory
 {

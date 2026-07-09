@@ -2,19 +2,19 @@
 
 declare(strict_types=1);
 
-namespace LauLaman\ReceiptPrinter\StarMicronics\Driver;
+namespace LauLamanApps\ReceiptPrinter\StarMicronics\Driver;
 
-use LauLaman\ReceiptPrinter\Domain\Command\Command;
-use LauLaman\ReceiptPrinter\Domain\Command\ContainerCommand;
-use LauLaman\ReceiptPrinter\Domain\Contract\PrinterDriverInterface;
-use LauLaman\ReceiptPrinter\Domain\Contract\TextNormalizerInterface;
-use LauLaman\ReceiptPrinter\Domain\Enum\FontType;
-use LauLaman\ReceiptPrinter\Domain\Enum\PrinterModelInterface;
-use LauLaman\ReceiptPrinter\Domain\PrinterSetting\PrintSetting\CurrentFont;
-use LauLaman\ReceiptPrinter\Domain\PrinterSettings;
-use LauLaman\ReceiptPrinter\Domain\PrinterSettingsInterface;
-use LauLaman\ReceiptPrinter\StarMicronics\PrinterModel;
-use LauLaman\ReceiptPrinter\StarMicronics\PrintSetting\PrintableAreaSetting;
+use LauLamanApps\ReceiptPrinter\Domain\Command\Command;
+use LauLamanApps\ReceiptPrinter\Domain\Command\ContainerCommand;
+use LauLamanApps\ReceiptPrinter\Domain\Contract\PrinterDriverInterface;
+use LauLamanApps\ReceiptPrinter\Domain\Contract\TextNormalizerInterface;
+use LauLamanApps\ReceiptPrinter\Domain\Enum\FontType;
+use LauLamanApps\ReceiptPrinter\Domain\Enum\PrinterModelInterface;
+use LauLamanApps\ReceiptPrinter\Domain\PrinterSetting\PrintSetting\CurrentFont;
+use LauLamanApps\ReceiptPrinter\Domain\PrinterSettings;
+use LauLamanApps\ReceiptPrinter\Domain\PrinterSettingsInterface;
+use LauLamanApps\ReceiptPrinter\StarMicronics\PrinterModel;
+use LauLamanApps\ReceiptPrinter\StarMicronics\PrintSetting\PrintableAreaSetting;
 
 class PrinterDriver implements PrinterDriverInterface
 {

@@ -2,18 +2,18 @@
 
 declare(strict_types=1);
 
-namespace Tests\Unit\LauLaman\ReceiptPrinter\StarMicronics\Driver\Command;
+namespace Tests\Unit\LauLamanApps\ReceiptPrinter\StarMicronics\Driver\Command;
 
-use LauLaman\ReceiptPrinter\Domain\Command\Command;
-use LauLaman\ReceiptPrinter\Domain\Command\Draw\Margin;
-use LauLaman\ReceiptPrinter\Domain\Command\Layout\Align;
-use LauLaman\ReceiptPrinter\Domain\Command\Layout\LayoutCommand;
-use LauLaman\ReceiptPrinter\Domain\Command\Layout\NewLine;
-use LauLaman\ReceiptPrinter\Domain\Enum\Alignment;
-use LauLaman\ReceiptPrinter\Domain\PrinterSettingsInterface;
-use LauLaman\ReceiptPrinter\StarMicronics\Driver\Command\LayoutDriver;
-use LauLaman\ReceiptPrinter\StarMicronics\PrintSetting\PrintableAreaSetting;
-use LauLaman\ReceiptPrinter\StarMicronics\PrintSetting\PrintableAreaSettingInterface;
+use LauLamanApps\ReceiptPrinter\Domain\Command\Command;
+use LauLamanApps\ReceiptPrinter\Domain\Command\Draw\Margin;
+use LauLamanApps\ReceiptPrinter\Domain\Command\Layout\Align;
+use LauLamanApps\ReceiptPrinter\Domain\Command\Layout\LayoutCommand;
+use LauLamanApps\ReceiptPrinter\Domain\Command\Layout\NewLine;
+use LauLamanApps\ReceiptPrinter\Domain\Enum\Alignment;
+use LauLamanApps\ReceiptPrinter\Domain\PrinterSettingsInterface;
+use LauLamanApps\ReceiptPrinter\StarMicronics\Driver\Command\LayoutDriver;
+use LauLamanApps\ReceiptPrinter\StarMicronics\PrintSetting\PrintableAreaSetting;
+use LauLamanApps\ReceiptPrinter\StarMicronics\PrintSetting\PrintableAreaSettingInterface;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;

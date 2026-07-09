@@ -2,16 +2,16 @@
 
 declare(strict_types=1);
 
-namespace Tests\Unit\LauLaman\Infrastructure\StarMicronics\Normalizer;
+namespace Tests\Unit\LauLamanApps\Infrastructure\StarMicronics\Normalizer;
 
-use LauLaman\ReceiptPrinter\Domain\Enum\CodePage;
-use LauLaman\ReceiptPrinter\Domain\Enum\PaperWidth;
-use LauLaman\ReceiptPrinter\Domain\PrinterSetting\PrintSettings;
-use LauLaman\ReceiptPrinter\Domain\PrinterSettingsInterface;
-use LauLaman\ReceiptPrinter\StarMicronics\Normalizer\TextNormalizer;
-use LauLaman\ReceiptPrinter\StarMicronics\PrinterModel;
-use LauLaman\ReceiptPrinter\StarMicronics\PrinterSettingsFactory;
-use LauLaman\ReceiptPrinter\StarMicronics\PrintSetting\CodePageSetting;
+use LauLamanApps\ReceiptPrinter\Domain\Enum\CodePage;
+use LauLamanApps\ReceiptPrinter\Domain\Enum\PaperWidth;
+use LauLamanApps\ReceiptPrinter\Domain\PrinterSetting\PrintSettings;
+use LauLamanApps\ReceiptPrinter\Domain\PrinterSettingsInterface;
+use LauLamanApps\ReceiptPrinter\StarMicronics\Normalizer\TextNormalizer;
+use LauLamanApps\ReceiptPrinter\StarMicronics\PrinterModel;
+use LauLamanApps\ReceiptPrinter\StarMicronics\PrinterSettingsFactory;
+use LauLamanApps\ReceiptPrinter\StarMicronics\PrintSetting\CodePageSetting;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
 

@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace LauLaman\ReceiptPrinter\StarMicronics\PrintSetting;
+namespace LauLamanApps\ReceiptPrinter\StarMicronics\PrintSetting;
 
-use LauLaman\ReceiptPrinter\Domain\PrinterSetting\PrintSetting\CurrentFont;
-use LauLaman\ReceiptPrinter\Domain\PrinterSettingsInterface;
+use LauLamanApps\ReceiptPrinter\Domain\PrinterSetting\PrintSetting\CurrentFont;
+use LauLamanApps\ReceiptPrinter\Domain\PrinterSettingsInterface;
 
 final class PrintableAreaSetting implements PrintableAreaSettingInterface
 {

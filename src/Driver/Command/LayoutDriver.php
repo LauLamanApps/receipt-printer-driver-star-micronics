@@ -2,17 +2,17 @@
 
 declare(strict_types=1);
 
-namespace LauLaman\ReceiptPrinter\StarMicronics\Driver\Command;
+namespace LauLamanApps\ReceiptPrinter\StarMicronics\Driver\Command;
 
-use LauLaman\ReceiptPrinter\Domain\Command\Command;
-use LauLaman\ReceiptPrinter\Domain\Command\Draw\Margin;
-use LauLaman\ReceiptPrinter\Domain\Command\Layout\Align;
-use LauLaman\ReceiptPrinter\Domain\Command\Layout\LayoutCommand;
-use LauLaman\ReceiptPrinter\Domain\Command\Layout\NewLine;
-use LauLaman\ReceiptPrinter\Domain\Enum\Alignment;
-use LauLaman\ReceiptPrinter\Domain\PrinterSettingsInterface;
-use LauLaman\ReceiptPrinter\StarMicronics\PrintSetting\PrintableAreaSetting;
-use LauLaman\ReceiptPrinter\StarMicronics\Driver\CommandDriver;
+use LauLamanApps\ReceiptPrinter\Domain\Command\Command;
+use LauLamanApps\ReceiptPrinter\Domain\Command\Draw\Margin;
+use LauLamanApps\ReceiptPrinter\Domain\Command\Layout\Align;
+use LauLamanApps\ReceiptPrinter\Domain\Command\Layout\LayoutCommand;
+use LauLamanApps\ReceiptPrinter\Domain\Command\Layout\NewLine;
+use LauLamanApps\ReceiptPrinter\Domain\Enum\Alignment;
+use LauLamanApps\ReceiptPrinter\Domain\PrinterSettingsInterface;
+use LauLamanApps\ReceiptPrinter\StarMicronics\PrintSetting\PrintableAreaSetting;
+use LauLamanApps\ReceiptPrinter\StarMicronics\Driver\CommandDriver;
 
 final readonly class LayoutDriver implements CommandDriver
 {

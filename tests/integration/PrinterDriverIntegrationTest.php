@@ -2,24 +2,24 @@
 
 declare(strict_types=1);
 
-namespace Tests\Integration\LauLaman\ReceiptPrinter\StarMicronics;
+namespace Tests\Integration\LauLamanApps\ReceiptPrinter\StarMicronics;
 
-use LauLaman\ReceiptPrinter\Application\Printer;
-use LauLaman\ReceiptPrinter\Domain\Enum\Alignment;
-use LauLaman\ReceiptPrinter\Domain\Enum\BarcodeType;
-use LauLaman\ReceiptPrinter\Domain\Enum\FontType;
-use LauLaman\ReceiptPrinter\Domain\Enum\PaperWidth;
-use LauLaman\ReceiptPrinter\Domain\PrinterSetting\PrintSettings;
-use LauLaman\ReceiptPrinter\Domain\Receipt;
-use LauLaman\ReceiptPrinter\Domain\ReceiptBuilder;
-use LauLaman\ReceiptPrinter\StarMicronics\Driver\PrinterDriverFactory;
-use LauLaman\ReceiptPrinter\StarMicronics\PrinterModel;
-use LauLaman\ReceiptPrinter\StarMicronics\PrinterSettingsFactory;
-use LauLaman\ReceiptPrinter\StarMicronics\PrintSetting\CodePageSetting;
+use LauLamanApps\ReceiptPrinter\Application\Printer;
+use LauLamanApps\ReceiptPrinter\Domain\Enum\Alignment;
+use LauLamanApps\ReceiptPrinter\Domain\Enum\BarcodeType;
+use LauLamanApps\ReceiptPrinter\Domain\Enum\FontType;
+use LauLamanApps\ReceiptPrinter\Domain\Enum\PaperWidth;
+use LauLamanApps\ReceiptPrinter\Domain\PrinterSetting\PrintSettings;
+use LauLamanApps\ReceiptPrinter\Domain\Receipt;
+use LauLamanApps\ReceiptPrinter\Domain\ReceiptBuilder;
+use LauLamanApps\ReceiptPrinter\StarMicronics\Driver\PrinterDriverFactory;
+use LauLamanApps\ReceiptPrinter\StarMicronics\PrinterModel;
+use LauLamanApps\ReceiptPrinter\StarMicronics\PrinterSettingsFactory;
+use LauLamanApps\ReceiptPrinter\StarMicronics\PrintSetting\CodePageSetting;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
-use Tests\Integration\LauLaman\ReceiptPrinter\StarMicronics\Doubles\InMemoryTransport;
+use Tests\Integration\LauLamanApps\ReceiptPrinter\StarMicronics\Doubles\InMemoryTransport;
 
 class PrinterDriverIntegrationTest extends TestCase
 {
