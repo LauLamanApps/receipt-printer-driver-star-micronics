@@ -17,29 +17,6 @@
     "mC-Print3",
     "printer driver"
   ],
-  "repositories": [
-    {
-      "type": "path",
-      "url": "../receipt-printer",
-      "options": {
-        "symlink": true
-      }
-    },
-    {
-      "type": "path",
-      "url": "../receipt-printer-star-document-markup",
-      "options": {
-        "symlink": true
-      }
-    },
-    {
-      "type": "path",
-      "url": "../receipt-printer-driver-star-micronics",
-      "options": {
-        "symlink": true
-      }
-    }
-  ],
   "require": {
     "php": "^8.2",
     "ext-mbstring": "*",
@@ -64,7 +41,7 @@
     }
   },
   "scripts": {
-    "tests": "vendor/bin/phpunit -c ./phpunit.xml",
+    "test": "vendor/bin/phpunit -c ./phpunit.xml",
     "test-integration": "vendor/bin/phpunit -c ./phpunit.xml --testsuite Integration",
     "test-unit": "vendor/bin/phpunit -c ./phpunit.xml --testsuite Unit",
     "test-coverage": "vendor/bin/phpunit -c ./phpunit.xml --coverage-html coverage"
