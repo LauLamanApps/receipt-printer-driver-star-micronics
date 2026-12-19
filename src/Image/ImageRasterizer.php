@@ -5,9 +5,10 @@ declare(strict_types=1);
 namespace LauLamanApps\ReceiptPrinter\StarMicronics\Image;
 
 use LauLamanApps\ReceiptPrinter\Domain\Command\Draw\ImageFile;
+use LauLamanApps\ReceiptPrinter\Domain\Command\Draw\ImageUrl;
 
 /**
- * Converts an image file into StarPRNT raster graphics data.
+ * Converts images into StarPRNT raster graphics data.
  *
  * Uses "ESC GS S m xL xH yL yH n [d1...dk]" (StarPRNT Command Specifications
  * Rev. 4.01, "Print raster graphics data"): m=1 selects monochrome (1 bit per
@@ -20,18 +21,95 @@ final readonly class ImageRasterizer
     private const MAX_WIDTH_BYTES = 128;
     private const MAX_HEIGHT_DOTS = 65535;
 
+    /** Limits for images from a URL, which may come from anyone. */
+    private const URL_IMAGE_TYPES = [\IMAGETYPE_PNG, \IMAGETYPE_JPEG, \IMAGETYPE_GIF, \IMAGETYPE_BMP, \IMAGETYPE_WEBP];
+    private const URL_MAX_PIXELS = 16_000_000;
+    private const URL_MAX_HEIGHT_DOTS = 4000;
+
+    /** @param ImageFetcher|null $fetcher without it, only data URLs can be printed */
+    public function __construct(
+        private ?ImageFetcher $fetcher = null,
+    ) {
+    }
+
     public function rasterize(ImageFile $command, int $maxWidthDots): string
     {
-        if (!\function_exists('imagecreatefromstring')) {
-            throw new \RuntimeException('The GD extension (ext-gd) is required to print image files.');
-        }
-
+        $this->assertGdIsInstalled();
         $image = $this->loadImage($command->filePath);
 
         [$width, $height] = $this->targetSize($command, $image, $maxWidthDots);
-        $pixels = $this->toMonochrome($image, $width, $height);
 
-        return $this->encode($pixels, $width, $height);
+        return $this->encode($image, $width, $height);
+    }
+
+    public function rasterizeUrl(ImageUrl $command, int $maxWidthDots, int $dpi): string
+    {
+        $this->assertGdIsInstalled();
+        $isData = strncasecmp($command->url, 'data:', 5) === 0;
+        $name = $isData ? 'data URL' : (string) strtok($command->url, '?');
+        $contents = $isData ? $this->decodeDataUrl($command->url) : $this->download($command->url);
+
+        // Check the dimensions before decoding: a tiny file can hold a huge image.
+        $info = @getimagesizefromstring($contents);
+        if ($info === false || !\in_array($info[2], self::URL_IMAGE_TYPES, true)) {
+            throw new \RuntimeException("Not a PNG, JPEG, GIF, BMP or WebP image: {$name}");
+        }
+        [$sourceWidth, $sourceHeight] = $info;
+        if ($sourceWidth < 1 || $sourceHeight < 1 || $sourceWidth * $sourceHeight > self::URL_MAX_PIXELS) {
+            throw new \RuntimeException("Image dimensions are too large ({$sourceWidth}x{$sourceHeight}): {$name}");
+        }
+
+        $maxWidth = $this->maxWidth($maxWidthDots);
+        $width = max(
+            $command->width?->toDots($maxWidth, $dpi) ?? $sourceWidth,
+            $command->minWidth?->toDots($maxWidth, $dpi) ?? 1
+        );
+        $width = min($width, $maxWidth);
+        $height = max(1, (int) round($width * $sourceHeight / $sourceWidth));
+        if ($height > self::URL_MAX_HEIGHT_DOTS) {
+            throw new \RuntimeException("Image would be too long on paper ({$height} dots): {$name}");
+        }
+
+        $image = @imagecreatefromstring($contents);
+        if ($image === false) {
+            throw new \RuntimeException("Unsupported or corrupt image: {$name}");
+        }
+
+        return $this->encode($image, $width, $height);
+    }
+
+    private function assertGdIsInstalled(): void
+    {
+        if (!\function_exists('imagecreatefromstring')) {
+            throw new \RuntimeException('The GD extension (ext-gd) is required to print images.');
+        }
+    }
+
+    private function download(string $url): string
+    {
+        if ($this->fetcher === null) {
+            throw new \RuntimeException(
+                'Printing images from a URL is not enabled. Pass an ImageFetcher, e.g. HttpImageFetcher, to PrinterDriverFactory::create().'
+            );
+        }
+
+        return $this->fetcher->fetch($url);
+    }
+
+    private function decodeDataUrl(string $url): string
+    {
+        $parts = explode(',', substr($url, 5), 2);
+        $contents = isset($parts[1]) && preg_match('/;base64$/Di', $parts[0]) === 1
+            ? base64_decode(rawurldecode($parts[1]), true)
+            : false;
+
+        return $contents !== false ? $contents : throw new \RuntimeException('Image data URL is not base64 encoded.');
+    }
+
+    private function maxWidth(int $maxWidthDots): int
+    {
+        // Rows consist of whole bytes: rounding up would exceed the print head.
+        return min(max(1, intdiv($maxWidthDots, 8)), self::MAX_WIDTH_BYTES) * 8;
     }
 
     private function loadImage(string $filePath): \GdImage
@@ -67,8 +145,7 @@ final readonly class ImageRasterizer
             $height = (int) round($width * $sourceHeight / $sourceWidth);
         }
 
-        // Rows consist of whole bytes: rounding up would exceed the print head.
-        $maxWidth = min(max(1, intdiv($maxWidthDots, 8)), self::MAX_WIDTH_BYTES) * 8;
+        $maxWidth = $this->maxWidth($maxWidthDots);
         if ($width > $maxWidth) {
             $height = (int) round($height * $maxWidth / $width);
             $width = $maxWidth;
@@ -79,72 +156,9 @@ final readonly class ImageRasterizer
         return [$width, max(1, $height)];
     }
 
-    /**
-     * Resamples onto a white canvas and reduces to 1-bit using
-     * Floyd–Steinberg dithering.
-     *
-     * @return list<list<int>> rows of 0 (white) / 1 (black)
-     */
-    private function toMonochrome(\GdImage $source, int $width, int $height): array
-    {
-        $canvas = imagecreatetruecolor($width, $height);
-        imagealphablending($canvas, true);
-        imagefill($canvas, 0, 0, (int) imagecolorallocate($canvas, 255, 255, 255));
-        imagecopyresampled($canvas, $source, 0, 0, 0, 0, $width, $height, imagesx($source), imagesy($source));
-
-        // Luminance per pixel, then Floyd–Steinberg error diffusion.
-        $gray = [];
-        for ($y = 0; $y < $height; $y++) {
-            for ($x = 0; $x < $width; $x++) {
-                $rgb = imagecolorat($canvas, $x, $y);
-                $r = ($rgb >> 16) & 0xFF;
-                $g = ($rgb >> 8) & 0xFF;
-                $b = $rgb & 0xFF;
-                $gray[$y][$x] = 0.299 * $r + 0.587 * $g + 0.114 * $b;
-            }
-        }
-
-        $pixels = [];
-        for ($y = 0; $y < $height; $y++) {
-            for ($x = 0; $x < $width; $x++) {
-                $old = $gray[$y][$x];
-                $black = $old < 128;
-                $pixels[$y][$x] = $black ? 1 : 0;
-
-                $error = $old - ($black ? 0 : 255);
-                if ($x + 1 < $width) {
-                    $gray[$y][$x + 1] += $error * 7 / 16;
-                }
-                if ($y + 1 < $height) {
-                    if ($x > 0) {
-                        $gray[$y + 1][$x - 1] += $error * 3 / 16;
-                    }
-                    $gray[$y + 1][$x] += $error * 5 / 16;
-                    if ($x + 1 < $width) {
-                        $gray[$y + 1][$x + 1] += $error * 1 / 16;
-                    }
-                }
-            }
-        }
-
-        return $pixels;
-    }
-
-    /** @param list<list<int>> $pixels */
-    private function encode(array $pixels, int $width, int $height): string
+    private function encode(\GdImage $source, int $width, int $height): string
     {
         $widthBytes = intdiv($width + 7, 8);
-
-        $data = '';
-        for ($y = 0; $y < $height; $y++) {
-            $rowBytes = array_fill(0, $widthBytes, 0);
-            for ($x = 0; $x < $width; $x++) {
-                if ($pixels[$y][$x] === 1) {
-                    $rowBytes[intdiv($x, 8)] |= 0x80 >> ($x % 8);
-                }
-            }
-            $data .= pack('C*', ...$rowBytes);
-        }
 
         // ESC GS S m xL xH yL yH n [d1...dk]
         return "\x1B\x1D\x53\x01"
@@ -153,6 +167,66 @@ final readonly class ImageRasterizer
             . \chr($height & 0xFF)
             . \chr(($height >> 8) & 0xFF)
             . "\x00"
-            . $data;
+            . $this->toMonochrome($source, $width, $height);
+    }
+
+    /**
+     * Resamples onto a white canvas and reduces to 1 bit per dot using
+     * Floyd–Steinberg dithering. Works row by row to keep memory use low.
+     */
+    private function toMonochrome(\GdImage $source, int $width, int $height): string
+    {
+        $canvas = imagecreatetruecolor($width, $height);
+        imagealphablending($canvas, true);
+        imagefill($canvas, 0, 0, (int) imagecolorallocate($canvas, 255, 255, 255));
+        imagecopyresampled($canvas, $source, 0, 0, 0, 0, $width, $height, imagesx($source), imagesy($source));
+
+        $widthBytes = intdiv($width + 7, 8);
+        $data = '';
+        $gray = $this->luminance($canvas, 0, $width);
+
+        for ($y = 0; $y < $height; $y++) {
+            $next = $y + 1 < $height ? $this->luminance($canvas, $y + 1, $width) : null;
+            $rowBytes = array_fill(0, $widthBytes, 0);
+
+            for ($x = 0; $x < $width; $x++) {
+                $old = $gray[$x];
+                $black = $old < 128;
+                if ($black) {
+                    $rowBytes[$x >> 3] |= 0x80 >> ($x & 7);
+                }
+
+                $error = $old - ($black ? 0 : 255);
+                if ($x + 1 < $width) {
+                    $gray[$x + 1] += $error * 7 / 16;
+                }
+                if ($next !== null) {
+                    if ($x > 0) {
+                        $next[$x - 1] += $error * 3 / 16;
+                    }
+                    $next[$x] += $error * 5 / 16;
+                    if ($x + 1 < $width) {
+                        $next[$x + 1] += $error * 1 / 16;
+                    }
+                }
+            }
+
+            $data .= pack('C*', ...$rowBytes);
+            $gray = $next ?? [];
+        }
+
+        return $data;
+    }
+
+    /** @return list<float> */
+    private function luminance(\GdImage $canvas, int $y, int $width): array
+    {
+        $row = [];
+        for ($x = 0; $x < $width; $x++) {
+            $rgb = imagecolorat($canvas, $x, $y);
+            $row[] = 0.299 * (($rgb >> 16) & 0xFF) + 0.587 * (($rgb >> 8) & 0xFF) + 0.114 * ($rgb & 0xFF);
+        }
+
+        return $row;
     }
 }

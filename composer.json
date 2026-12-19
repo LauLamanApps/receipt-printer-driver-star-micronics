@@ -20,10 +20,11 @@
   "require": {
     "php": "^8.2",
     "ext-mbstring": "*",
-    "laulamanapps/receipt-printer": "^1.0"
+    "laulamanapps/receipt-printer": "^1.1"
   },
   "suggest": {
-    "ext-gd": "Required to print image files (ImageFile command)"
+    "ext-curl": "Required to print images from a http(s) URL (HttpImageFetcher)",
+    "ext-gd": "Required to print images (ImageFile and ImageUrl commands)"
   },
   "require-dev": {
     "phpunit/phpunit": "^11",

@@ -5,7 +5,11 @@ declare(strict_types=1);
 namespace Tests\Unit\LauLamanApps\ReceiptPrinter\StarMicronics\Image;
 
 use LauLamanApps\ReceiptPrinter\Domain\Command\Draw\ImageFile;
+use LauLamanApps\ReceiptPrinter\Domain\Command\Draw\ImageUrl;
+use LauLamanApps\ReceiptPrinter\Domain\Command\Draw\ImageWidth;
+use LauLamanApps\ReceiptPrinter\StarMicronics\Image\ImageFetcher;
 use LauLamanApps\ReceiptPrinter\StarMicronics\Image\ImageRasterizer;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
 
@@ -147,5 +151,87 @@ final class ImageRasterizerTest extends TestCase
         $result = $this->rasterizer->rasterize(new ImageFile($file, 8, 1), 384);
 
         $this->assertSame("\x00", substr($result, 9));
+    }
+
+    private function withDownload(string $contents): ImageRasterizer
+    {
+        $fetcher = $this->createStub(ImageFetcher::class);
+        $fetcher->method('fetch')->willReturn($contents);
+
+        return new ImageRasterizer($fetcher);
+    }
+
+    /** @return array{0: int, 1: int} width in bytes and height in dots */
+    private static function rasterSize(string $raster): array
+    {
+        return array_values((array) unpack('vwidth/vheight', substr($raster, 4, 4)));
+    }
+
+    #[Test]
+    #[DataProvider('urlWidthProvider')]
+    public function itSizesAnImageFromAUrl(?ImageWidth $width, ?ImageWidth $minWidth, array $expected): void
+    {
+        $png = (string) file_get_contents($this->createPng(80, 40, static fn () => null));
+
+        $raster = $this->withDownload($png)->rasterizeUrl(new ImageUrl('https://example.com/a.png', $width, $minWidth), 384, 203);
+
+        self::assertSame($expected, self::rasterSize($raster));
+    }
+
+    public static function urlWidthProvider(): iterable
+    {
+        yield 'dot for dot' => [null, null, [10, 40]];
+        yield 'dots' => [ImageWidth::dots(160), null, [20, 80]];
+        yield 'percentage' => [ImageWidth::percent(50), null, [24, 96]];
+        yield 'millimetres' => [ImageWidth::millimetres(25.4), null, [26, 102]];
+        yield 'minimum wins' => [ImageWidth::percent(10), ImageWidth::percent(100), [48, 192]];
+        yield 'never wider than the paper' => [ImageWidth::percent(300), null, [48, 192]];
+    }
+
+    #[Test]
+    public function itPrintsADataUrlWithoutAFetcher(): void
+    {
+        $png = (string) file_get_contents($this->createPng(8, 8, static fn () => null));
+
+        $raster = $this->rasterizer->rasterizeUrl(new ImageUrl('data:image/png;base64,' . base64_encode($png)), 384, 203);
+
+        self::assertSame([1, 8], self::rasterSize($raster));
+    }
+
+    #[Test]
+    public function itDoesNotDownloadUnlessEnabled(): void
+    {
+        $this->expectExceptionMessage('is not enabled');
+
+        $this->rasterizer->rasterizeUrl(new ImageUrl('https://example.com/a.png'), 384, 203);
+    }
+
+    #[Test]
+    public function itRejectsADownloadThatIsNotAnImage(): void
+    {
+        $this->expectExceptionMessage('Not a PNG, JPEG, GIF, BMP or WebP image: https://example.com/a.png');
+
+        $this->withDownload('<html></html>')->rasterizeUrl(new ImageUrl('https://example.com/a.png?token=secret'), 384, 203);
+    }
+
+    #[Test]
+    public function itRejectsHugeDimensionsBeforeDecoding(): void
+    {
+        $header = 'IHDR' . pack('NNCCCCC', 50000, 50000, 8, 2, 0, 0, 0);
+        $png = "\x89PNG\r\n\x1a\n" . pack('N', 13) . $header . pack('N', crc32($header));
+
+        $this->expectExceptionMessage('too large (50000x50000)');
+
+        $this->withDownload($png)->rasterizeUrl(new ImageUrl('https://example.com/a.png'), 384, 203);
+    }
+
+    #[Test]
+    public function itRejectsAnImageThatUsesMetresOfPaper(): void
+    {
+        $png = (string) file_get_contents($this->createPng(1, 100, static fn () => null));
+
+        $this->expectExceptionMessage('too long on paper');
+
+        $this->withDownload($png)->rasterizeUrl(new ImageUrl('https://example.com/a.png', ImageWidth::percent(100)), 384, 203);
     }
 }

@@ -11,6 +11,7 @@ use LauLamanApps\ReceiptPrinter\Domain\Command\Draw\Column;
 use LauLamanApps\ReceiptPrinter\Domain\Command\Draw\DrawCommand;
 use LauLamanApps\ReceiptPrinter\Domain\Command\Draw\GS1DataBarExpanded;
 use LauLamanApps\ReceiptPrinter\Domain\Command\Draw\ImageFile;
+use LauLamanApps\ReceiptPrinter\Domain\Command\Draw\ImageUrl;
 use LauLamanApps\ReceiptPrinter\Domain\Command\Draw\Logo;
 use LauLamanApps\ReceiptPrinter\Domain\Command\Draw\Pdf417;
 use LauLamanApps\ReceiptPrinter\Domain\Command\Draw\QRCode;
@@ -53,6 +54,11 @@ final readonly class DrawDriver implements CommandDriver
             $command instanceof Column => $this->twoColumns($command, $transformChildren, $normalizeText, $printerSettings),
             $command instanceof Logo => $this->logo($command),
             $command instanceof ImageFile => $this->imageFile($command, $printableAreaSetting, $printerSettings),
+            $command instanceof ImageUrl => $this->imageRasterizer->rasterizeUrl(
+                $command,
+                $printableAreaSetting->getPrintableWidthDots($printerSettings),
+                $printerSettings->dpi->value
+            ),
             $command instanceof Barcode => $this->barcode($command),
             $command instanceof QRCode => $this->qrCode($command),
             $command instanceof Pdf417 => $this->pdf417($command),
