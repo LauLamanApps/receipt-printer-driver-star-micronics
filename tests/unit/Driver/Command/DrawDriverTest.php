@@ -147,7 +147,6 @@ final class DrawDriverTest extends TestCase
         $image = imagecreatetruecolor(8, 2);
         imagefill($image, 0, 0, (int) imagecolorallocate($image, 0, 0, 0));
         imagepng($image, $file);
-        imagedestroy($image);
 
         try {
             $result = $this->driver->encode(

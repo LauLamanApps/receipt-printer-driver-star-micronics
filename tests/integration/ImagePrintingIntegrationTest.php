@@ -27,7 +27,6 @@ final class ImagePrintingIntegrationTest extends TestCase
         imagefill($image, 0, 0, (int) imagecolorallocate($image, 255, 255, 255));
         imagefilledrectangle($image, 0, 0, 15, 3, (int) imagecolorallocate($image, 0, 0, 0));
         imagepng($image, $this->imageFile);
-        imagedestroy($image);
     }
 
     protected function tearDown(): void

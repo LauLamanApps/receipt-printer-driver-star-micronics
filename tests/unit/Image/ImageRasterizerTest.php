@@ -38,7 +38,6 @@ final class ImageRasterizerTest extends TestCase
         imagefill($image, 0, 0, (int) imagecolorallocate($image, 255, 255, 255));
         $draw($image);
         imagepng($image, $file);
-        imagedestroy($image);
 
         return $file;
     }
@@ -144,7 +143,6 @@ final class ImageRasterizerTest extends TestCase
         imagesavealpha($image, true);
         imagefill($image, 0, 0, (int) imagecolorallocatealpha($image, 0, 0, 0, 127));
         imagepng($image, $file);
-        imagedestroy($image);
 
         $result = $this->rasterizer->rasterize(new ImageFile($file, 8, 1), 384);
 

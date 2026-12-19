@@ -28,12 +28,8 @@ final readonly class ImageRasterizer
 
         $image = $this->loadImage($command->filePath);
 
-        try {
-            [$width, $height] = $this->targetSize($command, $image, $maxWidthDots);
-            $pixels = $this->toMonochrome($image, $width, $height);
-        } finally {
-            imagedestroy($image);
-        }
+        [$width, $height] = $this->targetSize($command, $image, $maxWidthDots);
+        $pixels = $this->toMonochrome($image, $width, $height);
 
         return $this->encode($pixels, $width, $height);
     }
@@ -106,7 +102,6 @@ final readonly class ImageRasterizer
                 $gray[$y][$x] = 0.299 * $r + 0.587 * $g + 0.114 * $b;
             }
         }
-        imagedestroy($canvas);
 
         $pixels = [];
         for ($y = 0; $y < $height; $y++) {

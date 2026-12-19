@@ -43,7 +43,7 @@
   "require": {
     "php": "^8.2",
     "ext-mbstring": "*",
-    "laulamanapps/receipt-printer": "dev-main"
+    "laulamanapps/receipt-printer": "^1.0"
   },
   "suggest": {
     "ext-gd": "Required to print image files (ImageFile command)"
@@ -69,6 +69,11 @@
     "test-unit": "vendor/bin/phpunit -c ./phpunit.xml --testsuite Unit",
     "test-coverage": "vendor/bin/phpunit -c ./phpunit.xml --coverage-html coverage"
   },
-  "minimum-stability": "stable",
+  "extra": {
+    "branch-alias": {
+      "dev-main": "1.x-dev"
+    }
+  },
+  "minimum-stability": "dev",
   "prefer-stable": true
 }
