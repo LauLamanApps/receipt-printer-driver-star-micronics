@@ -58,4 +58,18 @@ final class ImagePrintingIntegrationTest extends TestCase
         $data = substr($bytes, strpos($bytes, $rasterHeader) + strlen($rasterHeader), 16);
         $this->assertSame(str_repeat("\xFF", 8) . str_repeat("\x00", 8), $data);
     }
+
+    #[Test]
+    public function itScalesAFullWidthImageToThePrintHead(): void
+    {
+        $settings = (new PrinterSettingsFactory())->create(PrinterModel::MC_PRINT2, PaperWidth::SMALL);
+        $transport = new InMemoryTransport();
+
+        (new Printer($settings, (new PrinterDriverFactory())->create(), $transport))->print(
+            ReceiptBuilder::create()->imageFile($this->imageFile, 1600, 800)->build()
+        );
+
+        // The mC-Print2 prints 48 mm: 384 dots, so 48 bytes per row. 192 rows keep the aspect ratio.
+        $this->assertStringContainsString("\x1B\x1D\x53\x01\x30\x00\xC0\x00\x00", $transport->getData());
+    }
 }

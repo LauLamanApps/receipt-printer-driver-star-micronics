@@ -67,7 +67,8 @@ final readonly class ImageRasterizer
             $height = (int) round($width * $sourceHeight / $sourceWidth);
         }
 
-        $maxWidth = min($maxWidthDots, self::MAX_WIDTH_BYTES * 8);
+        // Rows consist of whole bytes: rounding up would exceed the print head.
+        $maxWidth = min(max(1, intdiv($maxWidthDots, 8)), self::MAX_WIDTH_BYTES) * 8;
         if ($width > $maxWidth) {
             $height = (int) round($height * $maxWidth / $width);
             $width = $maxWidth;
