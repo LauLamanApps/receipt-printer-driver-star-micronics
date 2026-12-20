@@ -6,6 +6,7 @@ namespace LauLamanApps\ReceiptPrinter\StarMicronics\Image;
 
 use LauLamanApps\ReceiptPrinter\Domain\Command\Draw\ImageFile;
 use LauLamanApps\ReceiptPrinter\Domain\Command\Draw\ImageUrl;
+use LauLamanApps\ReceiptPrinter\Domain\Contract\ImageFetcherInterface;
 
 /**
  * Converts images into StarPRNT raster graphics data.
@@ -26,9 +27,9 @@ final readonly class ImageRasterizer
     private const URL_MAX_PIXELS = 16_000_000;
     private const URL_MAX_HEIGHT_DOTS = 4000;
 
-    /** @param ImageFetcher|null $fetcher without it, only data URLs can be printed */
+    /** @param ImageFetcherInterface|null $fetcher without it, only data URLs can be printed */
     public function __construct(
-        private ?ImageFetcher $fetcher = null,
+        private ?ImageFetcherInterface $fetcher = null,
     ) {
     }
 
@@ -89,7 +90,7 @@ final readonly class ImageRasterizer
     {
         if ($this->fetcher === null) {
             throw new \RuntimeException(
-                'Printing images from a URL is not enabled. Pass an ImageFetcher, e.g. HttpImageFetcher, to PrinterDriverFactory::create().'
+                'Printing images from a URL is not enabled. Pass an ImageFetcherInterface, e.g. HttpImageFetcher, to PrinterDriverFactory::create().'
             );
         }
 

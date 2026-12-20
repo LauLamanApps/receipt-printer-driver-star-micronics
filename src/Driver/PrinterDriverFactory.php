@@ -2,7 +2,7 @@
 
 namespace LauLamanApps\ReceiptPrinter\StarMicronics\Driver;
 
-use LauLamanApps\ReceiptPrinter\StarMicronics\Image\ImageFetcher;
+use LauLamanApps\ReceiptPrinter\Domain\Contract\ImageFetcherInterface;
 use LauLamanApps\ReceiptPrinter\StarMicronics\Image\ImageRasterizer;
 use LauLamanApps\ReceiptPrinter\StarMicronics\Normalizer\TextNormalizer;
 use LauLamanApps\ReceiptPrinter\StarMicronics\Driver\Command\ActionDriver;
@@ -14,8 +14,8 @@ use LauLamanApps\ReceiptPrinter\StarMicronics\Driver\Command\StyleDriver;
 
 class PrinterDriverFactory
 {
-    /** @param ImageFetcher|null $imageFetcher allows printing images from a http(s) URL */
-    public function create(?ImageFetcher $imageFetcher = null): PrinterDriver
+    /** @param ImageFetcherInterface|null $imageFetcher allows printing images from a http(s) URL */
+    public function create(?ImageFetcherInterface $imageFetcher = null): PrinterDriver
     {
         return new PrinterDriver(
             new TextNormalizer(),

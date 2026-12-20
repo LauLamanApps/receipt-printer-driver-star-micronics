@@ -4,15 +4,12 @@ declare(strict_types=1);
 
 namespace LauLamanApps\ReceiptPrinter\StarMicronics\Image;
 
-/**
- * Downloads the images of ImageUrl commands.
- */
-interface ImageFetcher
-{
-    /**
-     * @return string the contents of the image file
-     *
-     * @throws \RuntimeException when the URL is not allowed or cannot be downloaded
-     */
-    public function fetch(string $url): string;
+// Loading the new name also defines the old one.
+interface_exists(\LauLamanApps\ReceiptPrinter\Domain\Contract\ImageFetcherInterface::class);
+
+if (false) {
+    /** @deprecated since 1.3, use LauLamanApps\ReceiptPrinter\Domain\Contract\ImageFetcherInterface of laulamanapps/receipt-printer. Removed in 2.0. */
+    interface ImageFetcher extends \LauLamanApps\ReceiptPrinter\Domain\Contract\ImageFetcherInterface
+    {
+    }
 }

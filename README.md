@@ -1,8 +1,8 @@
-# Star Micronics Printer Driver
+# Star Micronics driver for Receipt Printer
 
-Driver for Star Micronics receipt printers, for
-[`laulamanapps/receipt-printer`](https://github.com/LauLamanApps/receipt-printer). It turns a receipt into
-StarPRNT commands.
+Turns a receipt of [`receipt-printer`](https://github.com/LauLamanApps/receipt-printer) into StarPRNT commands, for Star Micronics printers.
+
+**[Full documentation](https://laulamanapps.github.io/receipt-printer/)** · [Star driver](https://laulamanapps.github.io/receipt-printer/star-driver/) · [Tested printers](https://laulamanapps.github.io/receipt-printer/tested-printers/)
 
 ## Installation
 
@@ -10,20 +10,9 @@ StarPRNT commands.
 composer require laulamanapps/receipt-printer laulamanapps/receipt-printer-driver-star-micronics
 ```
 
-`ext-gd` is needed to print images, and `ext-curl` to download them.
+The `gd` extension is needed to print images, and `curl` to download them.
 
-## Supported printers
-
-| `PrinterModel` | Paper | Tested |
-|---|---|---|
-| `MC_PRINT2` (mC-Print2) | `SMALL` (58 mm) | yes |
-| `MC_PRINT3` (mC-Print3) | `SMALL`, `LARGE` (80 mm) | no |
-| `TSP650_II` (TSP650 II) | `SMALL`, `LARGE` | yes |
-
-What works on which printer is in
-[tested printers](https://github.com/LauLamanApps/receipt-printer/blob/main/docs/tested-printers.md).
-
-## Usage
+## Quick reference
 
 ```php
 use LauLamanApps\ReceiptPrinter\Application\PrinterFactory;
@@ -41,59 +30,24 @@ $factory->socket($settings, '192.168.0.12')->print(
 );
 ```
 
-`PrinterSettingsFactory` throws when a model does not have the paper width. See the
-[core package](https://github.com/LauLamanApps/receipt-printer) for the builder and the transports.
+| `PrinterModel` | Paper | Tested |
+|---|---|---|
+| `MC_PRINT2` (mC-Print2) | `SMALL` (58 mm) | yes |
+| `MC_PRINT3` (mC-Print3) | `SMALL`, `LARGE` (80 mm) | no |
+| `TSP650_II` (TSP650 II) | `SMALL`, `LARGE` | yes |
 
-## Characters and code page
+| To | Use |
+|---|---|
+| [Set the code page](https://laulamanapps.github.io/receipt-printer/star-driver/#characters-and-code-page) | `ReceiptBuilder::create(new CodePageSetting(CodePage::CP_1252))` |
+| [Allow images from a URL](https://laulamanapps.github.io/receipt-printer/star-driver/#images-from-a-url), off by default | `(new PrinterDriverFactory())->create(new HttpImageFetcher(['example.com']))` |
+| [Read the status of a printer](https://laulamanapps.github.io/receipt-printer/star-driver/#printer-status) | `AsbStatus::fromString($status)?->conditions()` |
 
-Text is sent as it is, except for `€`, which is converted for the code page. A receipt with a `€` selects
-`CP_858`; other receipts keep the code page of the printer. Set the code page as a print setting of the
-receipt to use another one:
+## Tests
 
-```php
-use LauLamanApps\ReceiptPrinter\Domain\Enum\CodePage;
-use LauLamanApps\ReceiptPrinter\StarMicronics\PrintSetting\CodePageSetting;
-
-$receipt = ReceiptBuilder::create(new CodePageSetting(CodePage::CP_1252))->text('€ 4.50')->build();
+```bash
+composer install
+composer test
 ```
-
-`€` is converted for `CP_858` and `CP_1252`. With other code pages it is printed as `E`.
-
-## Images from a URL
-
-Printing an `ImageUrl` is off by default, because it makes your server download whatever the URL points to. Turn it on by
-passing an `ImageFetcher` (requires `ext-curl`):
-
-```php
-use LauLamanApps\ReceiptPrinter\StarMicronics\Driver\PrinterDriverFactory;
-use LauLamanApps\ReceiptPrinter\StarMicronics\Image\HttpImageFetcher;
-
-$driver = (new PrinterDriverFactory())->create(new HttpImageFetcher(
-    allowedHosts: ['example.com', '*.example.com'], // empty: every public host
-));
-```
-
-`HttpImageFetcher` only uses http(s), refuses addresses in private networks (`allowPrivateNetworks: true` allows them) and
-limits the time (`timeout`, 5 seconds) and size (`maxBytes`, 5 MB). It connects directly, without a proxy. If an image cannot
-be downloaded, printing throws a `RuntimeException` and nothing is printed. `data:` URLs always work.
-
-## Printer status
-
-A Star printer sends its automatic status (ASB) when its state changes: over TCP port
-9100, USB, or in a CloudPRNT poll. `AsbStatus` reads it as `PrinterCondition`s of
-`laulamanapps/receipt-printer`:
-
-```php
-use LauLamanApps\ReceiptPrinter\StarMicronics\Status\AsbStatus;
-
-$status = AsbStatus::fromString('29 a 2a 0 0 8 0 2 0 0 0 0'); // as CloudPRNT sends it
-
-$status?->conditions();               // [Offline, CoverOpen, PaperEmpty]
-$status?->isCompulsionSwitchClosed(); // the drawer sensor
-```
-
-`fromString()` returns null for a value that is not an automatic status. The bit layout
-comes from the STAR Line Mode Command Specifications, 5.2.3 "Automatic Status".
 
 ## License
 

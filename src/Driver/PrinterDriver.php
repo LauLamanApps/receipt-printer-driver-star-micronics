@@ -6,18 +6,20 @@ namespace LauLamanApps\ReceiptPrinter\StarMicronics\Driver;
 
 use LauLamanApps\ReceiptPrinter\Domain\Command\Command;
 use LauLamanApps\ReceiptPrinter\Domain\Command\ContainerCommand;
-use LauLamanApps\ReceiptPrinter\Domain\Contract\PrinterDriverInterface;
+use LauLamanApps\ReceiptPrinter\Domain\Contract\ConfigurablePrinterDriverInterface;
 use LauLamanApps\ReceiptPrinter\Domain\Contract\TextNormalizerInterface;
 use LauLamanApps\ReceiptPrinter\Domain\Enum\FontType;
+use LauLamanApps\ReceiptPrinter\Domain\Enum\PaperWidth;
 use LauLamanApps\ReceiptPrinter\Domain\Enum\PrinterModelInterface;
 use LauLamanApps\ReceiptPrinter\Domain\PrinterSetting\PrintSetting\CurrentFont;
 use LauLamanApps\ReceiptPrinter\Domain\PrinterSettings;
 use LauLamanApps\ReceiptPrinter\Domain\PrinterSettingsInterface;
-use LauLamanApps\ReceiptPrinter\StarMicronics\PrinterModel;
 use LauLamanApps\ReceiptPrinter\StarMicronics\PrintSetting\CodePageSetting;
 use LauLamanApps\ReceiptPrinter\StarMicronics\PrintSetting\PrintableAreaSetting;
+use LauLamanApps\ReceiptPrinter\StarMicronics\PrinterModel;
+use LauLamanApps\ReceiptPrinter\StarMicronics\PrinterSettingsFactory;
 
-class PrinterDriver implements PrinterDriverInterface
+class PrinterDriver implements ConfigurablePrinterDriverInterface
 {
     /** @var CommandDriver[] */
     private array $subTransformers;
@@ -35,6 +37,20 @@ class PrinterDriver implements PrinterDriverInterface
     public function supports(PrinterModelInterface $model): bool
     {
         return $model instanceof PrinterModel;
+    }
+
+    public function getModels(): array
+    {
+        return PrinterModel::cases();
+    }
+
+    public function createSettings(PrinterModelInterface $model, PaperWidth $paperWidth): PrinterSettings
+    {
+        if (!$model instanceof PrinterModel) {
+            throw new \InvalidArgumentException(sprintf('"%s" is not a model of this driver.', $model->value));
+        }
+
+        return (new PrinterSettingsFactory())->create($model, $paperWidth);
     }
 
     public function encode(PrinterSettingsInterface $printerSettings, Command ...$commands): string

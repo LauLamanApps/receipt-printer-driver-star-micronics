@@ -20,7 +20,7 @@
   "require": {
     "php": "^8.2",
     "ext-mbstring": "*",
-    "laulamanapps/receipt-printer": "^1.2"
+    "laulamanapps/receipt-printer": "^1.3"
   },
   "suggest": {
     "ext-curl": "Required to print images from a http(s) URL (HttpImageFetcher)",
