@@ -14,6 +14,7 @@ use LauLamanApps\ReceiptPrinter\Domain\PrinterSetting\PrintSetting\CurrentFont;
 use LauLamanApps\ReceiptPrinter\Domain\PrinterSettings;
 use LauLamanApps\ReceiptPrinter\Domain\PrinterSettingsInterface;
 use LauLamanApps\ReceiptPrinter\StarMicronics\PrinterModel;
+use LauLamanApps\ReceiptPrinter\StarMicronics\PrintSetting\CodePageSetting;
 use LauLamanApps\ReceiptPrinter\StarMicronics\PrintSetting\PrintableAreaSetting;
 
 class PrinterDriver implements PrinterDriverInterface
@@ -48,15 +49,15 @@ class PrinterDriver implements PrinterDriverInterface
         $prefix = '';
         $body   = '';
 
-        foreach ($printerSettings->getPrintSettings()->all() as $setting) {
+        foreach ($commands as $command) {
+            $body .= $this->transformCommand($command);
+        }
 
+        // After the body, which may have added a code page
+        foreach ($printerSettings->getPrintSettings()->all() as $setting) {
             if ($setting instanceof Command) {
                 $prefix .= $this->transformCommand($setting);
             }
-        }
-
-        foreach ($commands as $command) {
-            $body .= $this->transformCommand($command);
         }
 
         return $prefix . $body;
@@ -71,13 +72,23 @@ class PrinterDriver implements PrinterDriverInterface
                     fn($command) => $command instanceof ContainerCommand
                         ? $this->children($command)
                         : $this->transformCommand($command),
-                    fn($text) => $this->textNormalizer->normalize($text, $this->printerSettings),
+                    $this->normalizeText(...),
                     $this->printerSettings
                 );
             }
         }
 
         throw new \LogicException('Unsupported command ' . $command::class);
+    }
+
+    private function normalizeText(string $text): string
+    {
+        // A € needs a code page that has it. Receipts without a € keep the code page of the printer.
+        if (str_contains($text, '€') && $this->printerSettings->getPrintSetting(CodePageSetting::class) === null) {
+            $this->printerSettings->getPrintSettings()->add(new CodePageSetting());
+        }
+
+        return $this->textNormalizer->normalize($text, $this->printerSettings);
     }
 
     private function children(ContainerCommand $command): string

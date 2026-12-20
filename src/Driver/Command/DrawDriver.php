@@ -96,12 +96,18 @@ final readonly class DrawDriver implements CommandDriver
 
         $maxLeftWidth = max(1, $effectiveWidth - $rightLen - $minPadding);
 
+        // --- Use the short text when the full one does not fit on the line ---
+        if ($command->short && mb_strwidth($leftText) > $maxLeftWidth) {
+            $leftText = implode('', array_map(fn($c) => $this->flattenText($c), $command->short));
+        }
+
         // --- Wrap by terminal width ---
         $leftLines = $this->wrapTextByWidth($leftText, $maxLeftWidth);
 
         $output = '';
         foreach ($leftLines as $i => $line) {
             $lineWidth = mb_strwidth($line);
+            $line = $normalizeText($line);
 
             if ($i === 0) {
                 $padding = max($minPadding, $effectiveWidth - $rightLen - $lineWidth);

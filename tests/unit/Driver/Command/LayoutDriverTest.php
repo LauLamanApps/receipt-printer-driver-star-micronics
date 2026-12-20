@@ -137,7 +137,7 @@ final class LayoutDriverTest extends TestCase
             $this->settings
         );
 
-        $this->assertStringStartsWith("\x1B\x6C\xFF", $result); // 255 clamp
+        $this->assertStringStartsWith("\x1B\x6C\x09\x1B\x51\x0AX", $result); // one character is left to print on
     }
 
     // ---------------- UNSUPPORTED ----------------

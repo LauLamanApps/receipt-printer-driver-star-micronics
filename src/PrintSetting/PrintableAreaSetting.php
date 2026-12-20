@@ -14,14 +14,23 @@ final class PrintableAreaSetting implements PrintableAreaSettingInterface
     ) {
     }
 
+    /** Characters taken by the margins around the content that is being encoded */
+    private int $marginChars = 0;
+
+    public function setMarginChars(int $marginChars): void
+    {
+        $this->marginChars = $marginChars;
+    }
+
+    /** The printer ignores margins that leave less than 36 mm to print on */
+    public function getMinimumCharsPerLine(PrinterSettingsInterface $printerSettings): int
+    {
+        return (int) ceil(36 / 25.4 * $printerSettings->dpi->value / $this->getCharWidthDots($printerSettings));
+    }
+
     public function getCharsPerLine(PrinterSettingsInterface $printerSettings): int
     {
-        $currentFont = $printerSettings->getPrintSetting(CurrentFont::class);
-        $supportedFont =  $printerSettings->getSupportedFont($currentFont->font);
-
-        $charWidthDots = $supportedFont->characterSize->width;
-
-        $charsPerLine = $this->getPrintableWidthDots($printerSettings) / $charWidthDots;
+        $charsPerLine = $this->getPrintableWidthDots($printerSettings) / $this->getCharWidthDots($printerSettings);
 
         return (int)floor($charsPerLine / $this->divider);
     }
@@ -34,6 +43,17 @@ final class PrintableAreaSetting implements PrintableAreaSettingInterface
             - $printerSettings->margin->dots // left
             - $printerSettings->margin->dots; // right
 
+        if ($this->marginChars > 0) {
+            $usableWidthDots -= $this->marginChars * $this->getCharWidthDots($printerSettings);
+        }
+
         return (int)floor($usableWidthDots);
+    }
+
+    private function getCharWidthDots(PrinterSettingsInterface $printerSettings): int
+    {
+        $currentFont = $printerSettings->getPrintSetting(CurrentFont::class);
+
+        return $printerSettings->getSupportedFont($currentFont->font)->characterSize->width;
     }
 }
